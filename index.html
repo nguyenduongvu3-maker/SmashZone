@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmashZone - Cửa Hàng Cầu Lông Chính Hãng</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F172A',
+            orange: {
+              600: '#EA580C',
+              700: '#C2410C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <!-- Top bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <span class="text-2xl font-extrabold tracking-tight text-navy">
+          Smash<span class="text-orange-600">Zone</span>
+        </span>
+      </a>
+
+      <!-- Search bar -->
+      <form class="hidden md:flex flex-1 max-w-xl" action="products.html">
+        <input
+          type="text"
+          placeholder="Tìm vợt Yonex, giày Lining, cước đan..."
+          class="w-full border border-slate-300 rounded-l-lg px-4 py-2 text-sm focus:outline-none focus:border-orange-600"
+        />
+        <button
+          type="submit"
+          class="bg-navy text-white px-5 py-2 rounded-r-lg hover:bg-slate-800 transition"
+          aria-label="Tìm kiếm"
+        >
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-4 text-sm font-medium">
+        <a href="auth.html" class="text-slate-700 hover:text-orange-600 flex items-center gap-1.5">
+          <i class="fa-regular fa-user text-lg"></i>
+          <span class="hidden sm:inline">Đăng nhập</span>
+        </a>
+        <a href="cart.html" class="relative text-slate-700 hover:text-orange-600 flex items-center gap-1.5">
+          <i class="fa-solid fa-cart-shopping text-lg"></i>
+          <span class="hidden sm:inline">Giỏ hàng</span>
+          <span id="cart-count" class="bg-orange-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-navy text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-6 overflow-x-auto text-sm font-medium py-2.5">
+        <a href="index.html" class="text-orange-500 whitespace-nowrap">Trang chủ</a>
+        <a href="products.html?cat=vot" class="hover:text-orange-500 whitespace-nowrap transition">Vợt cầu lông</a>
+        <a href="products.html?cat=giay" class="hover:text-orange-500 whitespace-nowrap transition">Giày cầu lông</a>
+        <a href="products.html?cat=phukien" class="hover:text-orange-500 whitespace-nowrap transition">Phụ kiện</a>
+        <a href="products.html" class="hover:text-orange-500 whitespace-nowrap transition">Tất cả sản phẩm</a>
+        <a href="#footer" class="hover:text-orange-500 whitespace-nowrap transition">Liên hệ</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO BANNER -->
+<section class="relative bg-[#0F172A] text-white overflow-hidden">
+  <!-- Ảnh nền vợt cầu lông -->
+  <img
+    src="assets/images/hero-banner.png"
+    alt="Vợt cầu lông nền"
+    class="absolute inset-0 w-full h-full object-cover object-right opacity-80 pointer-events-none"
+  />
+  <!-- Lớp phủ chuyển màu tối về bên trái để chữ rõ nét -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background: linear-gradient(90deg, #0F172A 0%, rgba(15,23,42,0.88) 42%, rgba(15,23,42,0.1) 100%);"
+  ></div>
+
+  <!-- Nội dung chữ và nút (có relative z-10 để nổi lên trên nền) -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 md:pt-20 md:pb-28">
+    <div class="max-w-2xl">
+      <span class="inline-block bg-orange-500/15 text-orange-400 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
+        Bộ Sưu Tập 2026
+      </span>
+
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-5">
+        Bứt Tốc Sân Đấu,<br />
+        <span class="text-orange-500">Chủ Mọi Đường Cầu</span>
+      </h1>
+
+      <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-xl mb-8">
+        Khám phá bộ sưu tập vợt cầu lông chính hãng từ Yonex, Lining và Victor — trợ lực tối đa, chuẩn xác từng pha cầu quyết định.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="#featured"
+          class="bg-orange-600 hover:bg-orange-500 text-white text-sm md:text-base font-semibold px-6 py-3 rounded-lg transition"
+        >
+          Mua ngay
+        </a>
+        <a
+          href="products.html"
+          class="bg-slate-800/60 hover:bg-slate-700/80 border border-slate-600 text-white text-sm md:text-base font-semibold px-6 py-3 rounded-lg transition"
+        >
+          Xem sản phẩm
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- FEATURES / CAM KẾT -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl shadow-md p-5 flex items-start gap-4 border border-slate-100">
+        <div class="bg-orange-100 text-orange-600 p-3 rounded-lg">
+          <i class="fa-solid fa-shield-halved text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-navy">Hàng chính hãng 100%</h3>
+          <p class="text-xs text-slate-600 mt-1">Đầy đủ tem chống giả và phiếu bảo hành chính hãng Yonex, Lining, Victor.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md p-5 flex items-start gap-4 border border-slate-100">
+        <div class="bg-orange-100 text-orange-600 p-3 rounded-lg">
+          <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-navy">Bảo hành đan cước</h3>
+          <p class="text-xs text-slate-600 mt-1">Căng vợt chuẩn 4 nút bằng máy điện tử, bảo hành đứt cước 7 ngày.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md p-5 flex items-start gap-4 border border-slate-100">
+        <div class="bg-orange-100 text-orange-600 p-3 rounded-lg">
+          <i class="fa-solid fa-truck-fast text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-navy">Giao hàng nhanh chóng</h3>
+          <p class="text-xs text-slate-600 mt-1">Freeship toàn quốc cho đơn từ 1.000.000đ, kiểm hàng trước khi thanh toán.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SẢN PHẨM NỔI BẬT -->
+  <section id="featured" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-navy">Sản phẩm nổi bật</h2>
+        <p class="text-sm text-slate-500 mt-1">Những mẫu vợt cầu lông chủ lực được các tay vợt chuyên nghiệp tin dùng.</p>
+      </div>
+      <a href="products.html" class="text-sm font-semibold text-orange-600 hover:underline">Xem tất cả →</a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Card 1 -->
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col">
+        <a href="product-detail.html?id=1" class="block bg-slate-100 p-6">
+          <img
+            src="assets/images/racket-1.png"
+            alt="Yonex Astrox 100ZZ Kurenai"
+            onerror="this.src='https://placehold.co/400x300/F1F5F9/0F172A?text=Astrox+100ZZ'"
+            class="w-full h-52 object-contain mx-auto"
+          />
+        </a>
+        <div class="p-5 flex flex-col flex-1">
+          <span class="text-xs font-medium text-slate-500">4U · G5 · Thiên công</span>
+          <a href="product-detail.html?id=1" class="font-bold text-navy text-lg mt-1 hover:text-orange-600">
+            Yonex Astrox 100ZZ Kurenai
+          </a>
+          <p class="text-orange-600 font-extrabold text-xl mt-2">4.290.000đ</p>
+          <button
+            onclick="addToCart('Yonex Astrox 100ZZ Kurenai', 4290000)"
+            class="mt-4 w-full bg-navy hover:bg-orange-600 text-white font-semibold py-2.5 rounded-lg transition text-sm"
+          >
+            <i class="fa-solid fa-cart-plus mr-1.5"></i> Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col">
+        <a href="product-detail.html?id=2" class="block bg-slate-100 p-6">
+          <img
+            src="assets/images/racket-2.png"
+            alt="Lining Axforce 90 Tiger Max"
+            onerror="this.src='https://placehold.co/400x300/F1F5F9/0F172A?text=Axforce+90'"
+            class="w-full h-52 object-contain mx-auto"
+          />
+        </a>
+        <div class="p-5 flex flex-col flex-1">
+          <span class="text-xs font-medium text-slate-500">4U · G5 · Tấn công mạnh</span>
+          <a href="product-detail.html?id=2" class="font-bold text-navy text-lg mt-1 hover:text-orange-600">
+            Lining Axforce 90 Tiger Max
+          </a>
+          <p class="text-orange-600 font-extrabold text-xl mt-2">3.950.000đ</p>
+          <button
+            onclick="addToCart('Lining Axforce 90 Tiger Max', 3950000)"
+            class="mt-4 w-full bg-navy hover:bg-orange-600 text-white font-semibold py-2.5 rounded-lg transition text-sm"
+          >
+            <i class="fa-solid fa-cart-plus mr-1.5"></i> Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col">
+        <a href="product-detail.html?id=3" class="block bg-slate-100 p-6">
+          <img
+            src="assets/images/racket-3.png"
+            alt="Victor Thruster Ryuga II Pro"
+            onerror="this.src='https://placehold.co/400x300/F1F5F9/0F172A?text=Ryuga+II+Pro'"
+            class="w-full h-52 object-contain mx-auto"
+          />
+        </a>
+        <div class="p-5 flex flex-col flex-1">
+          <span class="text-xs font-medium text-slate-500">4U · G5 · Đập cầu uy lực</span>
+          <a href="product-detail.html?id=3" class="font-bold text-navy text-lg mt-1 hover:text-orange-600">
+            Victor Thruster Ryuga II Pro
+          </a>
+          <p class="text-orange-600 font-extrabold text-xl mt-2">3.690.000đ</p>
+          <button
+            onclick="addToCart('Victor Thruster Ryuga II Pro', 3690000)"
+            class="mt-4 w-full bg-navy hover:bg-orange-600 text-white font-semibold py-2.5 rounded-lg transition text-sm"
+          >
+            <i class="fa-solid fa-cart-plus mr-1.5"></i> Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+
+   <!-- Card 4 -->
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col">
+          <a href="product-detail.html?id=4" class="block bg-slate-100 p-6">
+            <img
+              src="assets/images/racket-4.png"
+              alt="Yonex Nanoflare 800 Pro"
+              onerror="this.src='https://placehold.co/400x300/F1F5F9/0F172A?text=Nanoflare+800+Pro'"
+              class="w-full h-52 object-contain mx-auto"
+            />
+          </a>
+          <div class="p-5 flex flex-col flex-1">
+            <span class="text-xs font-medium text-slate-500">4U · G5 · Phản tạt nhanh</span>
+            <a href="product-detail.html?id=4" class="font-bold text-navy text-lg mt-1 hover:text-orange-600">
+              Yonex Nanoflare 800 Pro
+            </a>
+            <p class="text-orange-600 font-extrabold text-xl mt-2">3.890.000đ</p>
+            <button
+              onclick="addToCart('Yonex Nanoflare 800 Pro', 3890000)"
+              class="mt-4 w-full bg-navy hover:bg-orange-600 text-white font-semibold py-2.5 rounded-lg transition"
+            >
+              <i class="fa-solid fa-cart-plus mr-1.5"></i> Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+    </div>
+</section>
+
+
+  <!-- SẢN PHẨM BÁN CHẠY -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-navy">Sản phẩm bán chạy</h2>
+        <p class="text-sm text-slate-500 mt-1">Ưu đãi hấp dẫn nhất tuần với loạt deal mua sắm hot tại SmashZone.</p>
+      </div>
+      <a href="products.html" class="text-sm font-semibold text-navy hover:text-orange-600">
+        Xem bảng xếp hạng &rsaquo;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- 1. Vợt -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col">
+        <div class="relative bg-slate-100 rounded-lg p-4 h-48 flex items-center justify-center mb-4">
+          <span class="absolute top-2.5 left-2.5 bg-orange-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded">
+            Bán chạy
+          </span>
+          <img src="assets/images/best-1.png" alt="Yonex Astrox 88D Play 2025" class="max-h-full object-contain" />
+        </div>
+        <a href="product-detail.html?id=101" class="font-bold text-navy text-sm hover:text-orange-600">
+          Yonex Astrox 88D Play 2025
+        </a>
+        <div class="flex items-baseline gap-2 mt-2 mb-4">
+          <span class="text-orange-600 font-extrabold text-base">1.390.000đ</span>
+          <span class="text-slate-400 text-xs line-through">1.650.000đ</span>
+        </div>
+        <button
+          onclick="addToCart('Yonex Astrox 88D Play 2025', 1390000)"
+          class="mt-auto w-full border border-slate-300 hover:border-navy hover:bg-navy hover:text-white text-navy font-semibold text-sm py-2 rounded-lg transition"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+
+      <!-- 2. Giày -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col">
+        <div class="relative bg-slate-100 rounded-lg p-4 h-48 flex items-center justify-center mb-4">
+          <span class="absolute top-2.5 left-2.5 bg-orange-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded">
+            Bán chạy
+          </span>
+          <img src="assets/images/best-2.png" alt="Giày Yonex Power Cushion 65Z3" class="max-h-full object-contain" />
+        </div>
+        <a href="product-detail.html?id=102" class="font-bold text-navy text-sm hover:text-orange-600">
+          Giày Yonex Power Cushion 65Z3
+        </a>
+        <div class="flex items-baseline gap-2 mt-2 mb-4">
+          <span class="text-orange-600 font-extrabold text-base">2.490.000đ</span>
+          <span class="text-slate-400 text-xs line-through">2.890.000đ</span>
+        </div>
+        <button
+          onclick="addToCart('Giày Yonex Power Cushion 65Z3', 2490000)"
+          class="mt-auto w-full border border-slate-300 hover:border-navy hover:bg-navy hover:text-white text-navy font-semibold text-sm py-2 rounded-lg transition"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+
+      <!-- 3. Ống cầu -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col">
+        <div class="relative bg-slate-100 rounded-lg p-4 h-48 flex items-center justify-center mb-4">
+          <span class="absolute top-2.5 left-2.5 bg-orange-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded">
+            Bán chạy
+          </span>
+          <img src="assets/images/best-3.png" alt="Ống Cầu Lông Hải Yến S70" class="max-h-full object-contain" />
+        </div>
+        <a href="product-detail.html?id=103" class="font-bold text-navy text-sm hover:text-orange-600">
+          Ống Cầu Lông Hải Yến S70 (12 quả)
+        </a>
+        <div class="flex items-baseline gap-2 mt-2 mb-4">
+          <span class="text-orange-600 font-extrabold text-base">245.000đ</span>
+          <span class="text-slate-400 text-xs line-through">270.000đ</span>
+        </div>
+        <button
+          onclick="addToCart('Ống Cầu Lông Hải Yến S70', 245000)"
+          class="mt-auto w-full border border-slate-300 hover:border-navy hover:bg-navy hover:text-white text-navy font-semibold text-sm py-2 rounded-lg transition"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+
+      <!-- 4. Balo / Bao vợt (cùng hàng với 3 món trên) -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col">
+        <div class="relative bg-slate-100 rounded-lg p-4 h-48 flex items-center justify-center mb-4">
+          <span class="absolute top-2.5 left-2.5 bg-orange-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded">
+            Bán chạy
+          </span>
+          <img
+            src="assets/images/Bao vợt cầu lông Victor 6 ngăn.png"
+            alt="Bao Vợt Victor Pro 6 Ngăn Cách Nhiệt"
+            class="max-h-full object-contain"
+          />
+        </div>
+        <a href="product-detail.html?id=104" class="font-bold text-navy text-sm hover:text-orange-600">
+          Bao Vợt Victor Pro 6 Ngăn Cách Nhiệt
+        </a>
+        <div class="flex items-baseline gap-2 mt-2 mb-4">
+          <span class="text-orange-600 font-extrabold text-base">1.190.000đ</span>
+          <span class="text-slate-400 text-xs line-through">1.450.000đ</span>
+        </div>
+        <button
+          onclick="addToCart('Bao Vợt Victor Pro 6 Ngăn Cách Nhiệt', 1190000)"
+          class="mt-auto w-full border border-slate-300 hover:border-navy hover:bg-navy hover:text-white text-navy font-semibold text-sm py-2 rounded-lg transition"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER COMBO -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="relative bg-[#0F172A] rounded-2xl overflow-hidden text-white min-h-[220px] md:min-h-[240px] flex items-center">
+      <!-- Ảnh balo hòa nền bên phải -->
+      <img
+        src="assets/images/Bao vợt cầu lông Victor 6 ngăn.png"
+        alt="Combo balo giày cầu lông"
+        class="hidden md:block absolute right-0 top-0 h-full w-[52%] object-cover object-center opacity-35 mix-blend-lighten pointer-events-none"
+      />
+      <!-- Lớp chuyển màu làm mờ viền trái/trên/dưới của ảnh -->
+      <div
+        class="hidden md:block absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(90deg, #0F172A 0%, #0F172A 46%, rgba(15,23,42,0.72) 72%, rgba(15,23,42,0.28) 100%);"
+      ></div>
+      <div class="md:hidden absolute inset-0 bg-[#0F172A]/90 pointer-events-none"></div>
+
+      <!-- Nội dung bên trái -->
+      <div class="relative z-10 w-full p-6 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div class="max-w-lg">
+          <span class="inline-block bg-orange-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2.5">
+            Combo Phụ Kiện · Giảm 10%
+          </span>
+          <h2 class="text-xl md:text-2xl font-extrabold leading-snug mb-1.5">
+            Nâng Cấp Trọn Bộ Giày, Bao Vợt, Cầu &amp; Quấn Cán
+          </h2>
+          <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+            Tặng ngay 02 quấn cán Yonex AC102EX và giảm thêm 10% khi mua kèm giày cầu lông và bao vợt chính hãng.
+          </p>
+        </div>
+        <a
+          href="products.html?cat=phukien"
+          class="inline-flex items-center justify-center bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold px-5 py-2.5 rounded-lg whitespace-nowrap transition shrink-0"
+        >
+          Xem ưu đãi phụ kiện →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="bg-navy text-slate-300 pt-12 pb-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-700">
+      <div>
+        <span class="text-2xl font-extrabold text-white">Smash<span class="text-orange-600">Zone</span></span>
+        <p class="text-sm text-slate-400 mt-3">
+          Hệ thống cửa hàng vợt, giày và phụ kiện cầu lông chính hãng hàng đầu Việt Nam.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3">Danh mục sản phẩm</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="products.html?cat=vot" class="hover:text-orange-500">Vợt cầu lông chính hãng</a></li>
+          <li><a href="products.html?cat=giay" class="hover:text-orange-500">Giày cầu lông & Bảo vệ</a></li>
+          <li><a href="products.html?cat=phukien" class="hover:text-orange-500">Ống cầu lông & Cước đan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3">Chính sách & Liên hệ</h4>
+        <ul class="space-y-2 text-sm">
+          <li>Chính sách đổi trả 7 ngày</li>
+          <li>Bảo hành đan cước miễn phí</li>
+          <li>Hotline: <span class="text-white font-semibold">1900 6868</span></li>
+          <li>Email: support@smashzone.vn</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3">Đăng ký nhận ưu đãi</h4>
+        <form onsubmit="event.preventDefault(); alert('Đã đăng ký nhận thông tin khuyến mãi!');" class="flex gap-2">
+          <input
+            type="email"
+            required
+            placeholder="Email của bạn..."
+            class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-600"
+          />
+          <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg text-sm font-semibold">
+            Gửi
+          </button>
+        </form>
+      </div>
+    </div>
+    <p class="text-center text-xs text-slate-500 pt-6">
+      © 2026 SmashZone Badminton Store. Bảo lưu mọi quyền.
+    </p>
+  </footer>
+
+  <!-- JS GIỎ HÀNG CƠ BẢN -->
+  <script>
+    function getCart() {
+      return JSON.parse(localStorage.getItem('smashzone_cart') || '[]');
+    }
+    function updateCartBadge() {
+      const cart = getCart();
+      const total = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cart-count');
+      if (badge) badge.textContent = total;
+    }
+    function addToCart(name, price) {
+      const cart = getCart();
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      localStorage.setItem('smashzone_cart', JSON.stringify(cart));
+      updateCartBadge();
+      alert(`Đã thêm "${name}" vào giỏ hàng!`);
+    }
+    updateCartBadge();
+  </script>
+</body>
+</html>
